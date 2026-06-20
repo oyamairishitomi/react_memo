@@ -1,6 +1,4 @@
 .app {
-  display: flex;
-  gap: 16px;
   padding: 16px;
   max-width: 600px;
   margin: 0 auto;
@@ -35,4 +33,16 @@
 
 .app textarea {
   width: 100%;
+}
+
+.content {
+  display: flex;
+  gap: 16px;
+}
+
+.login-area {
+  padding: 16px;
+  margin-bottom: 16px;
+  background: #fff;
+  border-radius: 4px;
 }

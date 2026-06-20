@@ -1,7 +1,9 @@
+import { useLogin } from "./useLogin";
 import { useState } from "react";
 
 function MemoEditor({ memo, onUpdate, onDelete }) {
   const [content, setContent] = useState(memo.content);
+  const { isLoggedIn } = useLogin();
 
   return (
     <div className="memo-editor">
@@ -13,8 +15,10 @@ function MemoEditor({ memo, onUpdate, onDelete }) {
         cols={40}
       />
       <div>
-        <button onClick={() => onUpdate(memo.id, content)}>更新</button>
-        <button onClick={() => onDelete(memo.id)}>削除</button>
+        {isLoggedIn && (
+          <button onClick={() => onUpdate(memo.id, content)}>更新</button>
+        )}
+        {isLoggedIn && <button onClick={() => onDelete(memo.id)}>削除</button>}
       </div>
     </div>
   );

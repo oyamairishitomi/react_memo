@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import MemoList from "./MemoList";
 import MemoEditor from "./MemoEditor";
 import "./App.css";
+import LoginButton from "./LoginButton";
 
 function App() {
   const [memos, setMemos] = useState(() => {
@@ -42,15 +43,20 @@ function App() {
 
   return (
     <div className="app">
-      <MemoList memos={memos} onSelect={setSelectedId} onAdd={handleAdd} />
-      {selectedMemo && (
-        <MemoEditor
-          key={selectedMemo.id}
-          memo={selectedMemo}
-          onUpdate={handleUpdate}
-          onDelete={handleDelete}
-        />
-      )}
+      <div className="login-area">
+        <LoginButton />
+      </div>
+      <div className="content">
+        <MemoList memos={memos} onSelect={setSelectedId} onAdd={handleAdd} />
+        {selectedMemo && (
+          <MemoEditor
+            key={selectedMemo.id}
+            memo={selectedMemo}
+            onUpdate={handleUpdate}
+            onDelete={handleDelete}
+          />
+        )}
+      </div>
     </div>
   );
 }

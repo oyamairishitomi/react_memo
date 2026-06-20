@@ -1,4 +1,8 @@
+import { useLogin } from "./useLogin";
+
 function MemoList({ memos, onSelect, onAdd }) {
+  const { isLoggedIn } = useLogin();
+
   return (
     <div className="memo-list">
       <h2>一覧</h2>
@@ -11,7 +15,7 @@ function MemoList({ memos, onSelect, onAdd }) {
           </li>
         ))}
       </ul>
-      <button onClick={onAdd}>+</button>
+      {isLoggedIn && <button onClick={onAdd}>+</button>}
     </div>
   );
 }
