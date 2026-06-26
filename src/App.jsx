@@ -49,6 +49,8 @@ function App() {
       <div className="content">
         <MemoList memos={memos} onSelect={setSelectedId} onAdd={handleAdd} />
         {selectedMemo && (
+          // key=selectedMemo.id によりメモ切り替え時にMemoEditorを再マウントし、
+          // 前のメモのcontentを引き継がず新しいメモのcontentで編集状態をリセットする
           <MemoEditor
             key={selectedMemo.id}
             memo={selectedMemo}
