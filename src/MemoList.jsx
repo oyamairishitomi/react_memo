@@ -1,4 +1,4 @@
-import { useLogin } from "./useLogin";
+import { useLogin } from "./LoginContext";
 
 function MemoList({ memos, onSelect, onAdd }) {
   const { isLoggedIn } = useLogin();

@@ -1,5 +1,6 @@
-import { useState } from "react";
-import { LoginContext } from "./LoginContextValue";
+import { useState, createContext, useContext } from "react";
+
+const LoginContext = createContext(null);
 
 export function LoginProvider({ children }) {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -12,4 +13,9 @@ export function LoginProvider({ children }) {
       {children}
     </LoginContext.Provider>
   );
+}
+
+// eslint-disable-next-line react-refresh/only-export-components
+export function useLogin() {
+  return useContext(LoginContext);
 }

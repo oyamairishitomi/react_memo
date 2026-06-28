@@ -1,4 +1,4 @@
-import { useLogin } from "./useLogin";
+import { useLogin } from "./LoginContext";
 import { useState } from "react";
 
 function MemoEditor({ memo, onUpdate, onDelete }) {
